@@ -20,12 +20,12 @@ Branching, commit style, PR process, testing/lint, ADR discipline, and secrets h
 
 ## Status
 
-Scaffolding phase. No working server yet.
+`search_knowledge_base` implemented and tested end to end (`server.py`). `list_documents` not started. No automated tests yet - see `.github/workflows/ci.yml` for the current bootstrap allowance.
 
-## Stack (planned)
+## Stack
 
 - Python 3.10+
-- MCP Python SDK
-- `psycopg2` (or `asyncpg`) for Postgres access
-- `pgvector` for similarity search (same extension `rag-mvp` uses)
+- MCP Python SDK (`FastMCP`)
+- `psycopg2` + `pgvector.psycopg2.register_vector` for Postgres access
 - `python-dotenv` for local config
+- stdlib `urllib` for the Ollama embeddings call (no HTTP client dependency)

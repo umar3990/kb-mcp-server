@@ -21,7 +21,7 @@ Together, `rag-mvp` and `kb-mcp-server` tell one story: build a knowledge base w
 
 ## Status
 
-Early scaffolding. No working server yet — see `CONTRIBUTING.md` for how this is being built, and `docs/adr/` for design decisions made so far.
+`search_knowledge_base` is implemented and working end to end against a real Postgres/pgvector database and a real local Ollama embedding call. `list_documents` is not built yet. See `CONTRIBUTING.md` for how this is being built, and `docs/adr/` for design decisions made so far.
 
 ## Stack
 
@@ -29,11 +29,10 @@ Python 3.10+, MCP Python SDK, Postgres + `pgvector`, stdio transport for local d
 
 ## Setup
 
-Not yet runnable end-to-end. Coming as the project progresses:
-
 ```
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # fill in read-only DB credentials
+cp .env.example .env   # fill in read-only DB credentials, ORGANIZATION_ID, Ollama config
+python3 server.py
 ```
