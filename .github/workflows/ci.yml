@@ -24,8 +24,11 @@ jobs:
 
       - name: Test
         run: |
-          # No test suite exists yet, so pytest's "no tests collected" exit
-          # code (5) is tolerated here during bootstrap. Remove this
-          # allowance the moment tests/ has real coverage - a passing CI
-          # run that checks nothing is worse than an honest failing one.
-          pytest; code=$?; if [ $code -eq 5 ]; then exit 0; fi; exit $code
+          # No test suite exists yet. Skip explicitly rather than letting
+          # pytest's "no tests collected" exit code (5) fail the build -
+          # remove this guard the moment a test_*.py file exists.
+          if find . -name 'test_*.py' -o -name '*_test.py' | grep -q .; then
+            pytest
+          else
+            echo "No tests yet - skipping"
+          fi
