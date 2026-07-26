@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - run: pip install -r requirements.txt
+      - run: pip install ruff pytest
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Test
+        run: |
+          # No test suite exists yet. Skip explicitly rather than letting
+          # pytest's "no tests collected" exit code (5) fail the build -
+          # remove this guard the moment a test_*.py file exists.
+          if find . -name 'test_*.py' -o -name '*_test.py' | grep -q .; then
+            pytest
+          else
+            echo "No tests yet - skipping"
+          fi

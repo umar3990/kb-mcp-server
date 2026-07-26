@@ -21,7 +21,7 @@ Together, `rag-mvp` and `kb-mcp-server` tell one story: build a knowledge base w
 
 ## Status
 
-Early scaffolding. No working server yet — see `CLAUDE.md` and `docs/WORKING_AGREEMENT.md` for how this is being built, and `docs/adr/` for design decisions made so far.
+Early scaffolding. No working server yet — see `CONTRIBUTING.md` for how this is being built, and `docs/adr/` for design decisions made so far.
 
 ## Stack
 
