@@ -36,3 +36,5 @@ pip install -r requirements.txt
 cp .env.example .env   # fill in read-only DB credentials, ORGANIZATION_ID, Ollama config
 python3 server.py
 ```
+
+For development (tests, lint): `pip install -r requirements-dev.txt` instead, then `pytest` / `ruff check .`. See `CONTRIBUTING.md`.
