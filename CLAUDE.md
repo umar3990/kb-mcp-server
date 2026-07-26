@@ -20,7 +20,7 @@ Branching, commit style, PR process, testing/lint, ADR discipline, and secrets h
 
 ## Status
 
-`search_knowledge_base` implemented and tested end to end (`server.py`). `list_documents` not started. No automated tests yet - see `.github/workflows/ci.yml` for the current bootstrap allowance.
+Both tools implemented and tested end to end (`server.py`, `tests/`). MVP scope (two tools) is complete.
 
 ## Stack
 
