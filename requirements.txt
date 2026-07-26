@@ -1,0 +1,6 @@
+# Starter deps for the MCP server. Versions not pinned yet — pin once
+# `pip install` has actually been run (blocked on python3.10-venv install).
+mcp
+psycopg2-binary
+pgvector
+python-dotenv
