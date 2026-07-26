@@ -21,7 +21,7 @@ Together, `rag-mvp` and `kb-mcp-server` tell one story: build a knowledge base w
 
 ## Status
 
-Both tools are implemented, tested, and working end to end against a real Postgres/pgvector database and a real local Ollama embedding call. See `CONTRIBUTING.md` for how this is being built, and `docs/adr/` for design decisions made so far.
+Both tools are implemented, tested, and working end to end against a real Postgres/pgvector database and a real local Ollama embedding call. A small eval harness (`evals/`) checks retrieval quality against real data - current results and honest limitations in `evals/README.md`. See `CONTRIBUTING.md` for how this is being built, and `docs/adr/` for design decisions made so far.
 
 ## Stack
 
