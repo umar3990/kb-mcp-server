@@ -74,5 +74,32 @@ def search_knowledge_base(query: str, limit: int = 5) -> list[dict]:
     ]
 
 
+@mcp.tool()
+def list_documents() -> list[dict]:
+    """List documents in this organization's knowledge base that are ready to search.
+
+    Only includes documents that finished processing (chunked and embedded) -
+    a pending or failed document has no searchable content yet.
+    """
+    with get_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT documents.id, documents.title, count(chunks.id) AS chunk_count
+            FROM documents
+            LEFT JOIN chunks ON chunks.document_id = documents.id
+            WHERE documents.organization_id = %s AND documents.status = 'completed'
+            GROUP BY documents.id, documents.title
+            ORDER BY documents.title
+            """,
+            (ORGANIZATION_ID,),
+        )
+        rows = cur.fetchall()
+
+    return [
+        {"id": doc_id, "title": title, "chunk_count": chunk_count}
+        for doc_id, title, chunk_count in rows
+    ]
+
+
 if __name__ == "__main__":
     mcp.run()
