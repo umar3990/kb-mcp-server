@@ -32,9 +32,10 @@ Solo project — branch protection requires a PR but not another human's approva
 
 ## Testing & CI
 
-- Tests: `pytest`, run locally before opening a PR.
+- `pip install -r requirements-dev.txt` for `pytest`/`ruff` on top of runtime deps (`requirements.txt` stays deployment-only).
+- Tests: `pytest`, run locally before opening a PR. External calls (Postgres, Ollama) are mocked — see `tests/test_search_knowledge_base.py` for the pattern.
 - Lint: `ruff check .`, run locally before opening a PR.
-- Both run automatically on every PR via `.github/workflows/ci.yml`. The pipeline currently tolerates zero collected tests (there's no code yet) — see the comment in that file for exactly when to remove that allowance. Don't let it stay tolerant past the point it's covering real code.
+- Both run automatically on every PR via `.github/workflows/ci.yml`.
 
 ## Design decisions
 
